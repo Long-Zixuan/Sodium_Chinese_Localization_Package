@@ -89,7 +89,10 @@ public class SCLPConfigBuilder implements ConfigEntryPoint
         group.addOption(configBuilder.createBooleanOption(this.optionId("close_support_page"))//Builder(boolean.class, sclpOpts)
                 .setName(Component.translatable("sclp.options.close_support_page.name"))
                 .setTooltip(Component.translatable("sclp.options.close_support_page.tooltip"))
-                .setBinding(value -> sclpOpts.setShouldShowSupportPage(!value), () -> !sclpOpts.getShouldShowSupportPage())
+                .setBinding(value -> {
+                    sclpOpts.setShouldShowSupportPage(!value);
+                    SCLPClientMod.caiDan();
+                }, () -> !sclpOpts.getShouldShowSupportPage())
                 .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
                 .setStorageHandler(sclpOpts::save)
                 .setDefaultValue(SCLPOptions.DEFAULT_SHOULD_SHOW_SCLP_SUPPORT_PAGE)

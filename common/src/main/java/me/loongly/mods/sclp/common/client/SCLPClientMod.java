@@ -75,15 +75,13 @@ var ls = """
 	public static void birthCaiDan()
 	{
 		LOGGER.info("[SCLP]Happly birthday to LoongLy!!!");
-		openWeb("https://www.loongly.me/html/clock.html");
+		openWeb("https://long-zixuan.github.io/html/clock.html");
 		openWeb("https://long-zixuan.github.io/html/badapple_h.html");
 	}
 
 	public static void birthCaiDan(Screen screen)
 	{
-		LOGGER.info("[SCLP]Happly birthday to LoongLy!!!");
-		openWeb("https://www.loongly.me/html/clock.html");
-		openWeb("https://long-zixuan.github.io/html/badapple_h.html");
+		birthCaiDan();
 	}
 
 	public static void openSupportWeb(Screen screen)
