@@ -157,5 +157,7 @@
 
   "modmenu.summaryTranslation.sclp": "Sodium(钠)汉化包",
   "modmenu.descriptionTranslation.sclp": "钠汉化包旨在为玩家提供完美的钠模组汉化体验",
-  "sclp.format_error":"格式错误："
+  "sclp.format_error":"格式错误：",
+  "sodium.options.use_spherical_render_fog.name": "使用球形渲染雾",
+  "sodium.options.use_spherical_render_fog.tooltip": "如果启用，渲染距离雾将作为玩家周围的球体计算，而非圆柱体。这可以通过减少需要渲染的区块数量来提高性能，但会改变世界边缘的外观。"
 }
