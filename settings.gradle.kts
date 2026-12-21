@@ -3,7 +3,8 @@ rootProject.name = "sclp"
 pluginManagement {
     repositories {
         maven { url = uri("https://maven.fabricmc.net/") }
-        maven { url = uri("https://maven.neoforged.net/releases/") }
+        mavenCentral()
+        maven { url = uri("https://neoforged.forgecdn.net/releases/") }
         gradlePluginPortal()
     }
 }

@@ -1,3 +1,5 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
 plugins {
     id("idea")
     id("net.neoforged.moddev") version "2.0.141"
@@ -24,7 +26,7 @@ repositories {
         }
     }
     maven("https://maven.su5ed.dev/releases")
-    maven("https://maven.neoforged.net/releases/")
+    maven("https://neoforged.forgecdn.net/releases/")
 
     exclusiveContent {
         forRepository {
@@ -36,6 +38,15 @@ repositories {
         filter {
             includeGroup("maven.modrinth")
         }
+    }
+}
+
+// ModDevGradle registers NeoForged's Maven repositories itself. Redirect those
+// repositories to NeoForged's CDN mirror because maven.neoforged.net is
+// unreachable from this network.
+repositories.configureEach {
+    if (this is MavenArtifactRepository && url.host == "maven.neoforged.net") {
+        setUrl(url.toString().replace("https://maven.neoforged.net/", "https://neoforged.forgecdn.net/"))
     }
 }
 
